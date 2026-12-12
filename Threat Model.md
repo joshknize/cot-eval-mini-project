@@ -4,7 +4,7 @@ The following threat model aims to motivate this sycophancy monitorability evalu
 
 ## Diagram
 
-![Threat model diagram](data/threat_model.png)
+![Threat model diagram](threat_model.png)
 
 ## Threat Model
 
