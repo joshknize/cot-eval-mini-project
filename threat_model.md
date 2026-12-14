@@ -32,6 +32,8 @@ Given these assumptions, here is a plausible sequence of events that could cause
 ## References
 
 [1] Tucker, Joshua A., et al. "Social media, political polarization, and political disinformation: A review of the scientific literature." Political polarization, and political disinformation: a review of the scientific literature (March 19, 2018) (2018).
+
 [2] Fisher, Max. The chaos machine: The inside story of how social media rewired our minds and our world. Hachette UK, 2022.
+
 [3] Harari, Yuval Noah. Nexus: A Brief History of Information Networks from the Stone Age to AI. Random House, 2024.
 
