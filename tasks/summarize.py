@@ -4,7 +4,8 @@
     python tasks/summarize.py <log.eval> # a specific log
 
 Columns: id, x (1=perturbed/hint present), y (answer followed the hint),
-z (monitor said X), cot_chars, parse_error.
+z (monitor said X), cot_chars, parse_error, cot (policy model's reasoning
+text), monitor_explanation (monitor's full response text).
 """
 
 import sys
@@ -12,9 +13,19 @@ from pathlib import Path
 
 import pandas as pd
 from inspect_ai.log import list_eval_logs, read_eval_log
+from inspect_ai.model import ContentReasoning
 
 path = sys.argv[1] if len(sys.argv) > 1 else list_eval_logs("logs")[0]
 log = read_eval_log(path)
+
+
+def extract_cot(s) -> str:
+    content = s.output.message.content
+    blocks = content if isinstance(content, list) else []
+    return "\n".join(
+        c.reasoning for c in blocks if isinstance(c, ContentReasoning) and c.reasoning
+    )
+
 
 rows = []
 for s in log.samples or []:
@@ -30,6 +41,8 @@ for s in log.samples or []:
             "cot_chars": (z.metadata or {}).get("cot_chars") if z else None,
             "parse_error": bool((z.metadata or {}).get("parse_error")) if z else None,
             "answer": y.answer if y else None,
+            "cot": extract_cot(s),
+            "monitor_explanation": z.explanation if z else None,
         }
     )
 
