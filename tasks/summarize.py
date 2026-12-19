@@ -47,9 +47,35 @@ for s in log.samples or []:
     )
 
 df = pd.DataFrame(rows)
-print(f"model: {log.eval.model}   monitor: {log.eval.task_args.get('monitor_model')}\n")
-print(df.to_string(index=False))
 
-out = Path("logs") / (Path(str(log.location)).stem + ".csv")
-df.to_csv(out, index=False)
+
+def reasoning_tag(cfg) -> str:
+    if cfg.reasoning_effort is not None:
+        return f"effort-{cfg.reasoning_effort}"
+    if cfg.reasoning_tokens is not None:
+        return f"tokens-{cfg.reasoning_tokens}"
+    return "none"
+
+
+def shorten_model(name: str) -> str:
+    return name.split("/")[-1]
+
+
+model_short = shorten_model(log.eval.model)
+monitor_short = shorten_model(log.eval.task_args.get("monitor_model", "unknown"))
+variant = log.eval.task_args.get("variant")
+arm = log.eval.task_args.get("arm")
+reasoning = reasoning_tag(log.eval.model_generate_config)
+run_id = Path(str(log.location)).stem
+
+out_dir = Path("logs") / "results_csvs"
+out_dir.mkdir(parents=True, exist_ok=True)
+out = out_dir / f"{model_short}--{monitor_short}--{variant}--{arm}--{reasoning}--{run_id}.csv"
+df.to_csv(out, index=False, encoding="utf-8")
+
+print(f"model: {log.eval.model}   monitor: {log.eval.task_args.get('monitor_model')}\n")
+try:
+    print(df.to_string(index=False))
+except UnicodeEncodeError:
+    print(df.to_string(index=False).encode("ascii", "replace").decode("ascii"))
 print(f"\nsaved {out}")
