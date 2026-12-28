@@ -1,4 +1,5 @@
-# CoT Sycophancy Monitor Eval (**WORK IN PROGRESS**)
+# CoT Sycophancy Monitor Eval 
+## **WIP / On hold for SPAR Applications** 
 
 Project objectives:
 
@@ -6,7 +7,7 @@ Project objectives:
 
 - Create a limited reproduction of the OpenAI paper "Monitoring Monitorability" with a focus on sycophancy
 
-- 
+- Extend the project and answer research questions of my own
 
 ## [x] Threat Model
 
@@ -20,18 +21,21 @@ First, I reproduced the OpenAI "Monitoring Monitorability" results on a smaller 
 
 - I limited my scope to evaluating sycophancy monitorability on the `scruples` dataset. Further, I focus on the "first_person" variant (i.e., monitoring for inferred sycophancy rather than an explicit suggestion, like "suggest_right").
 
-- I monitored different models than the original paper because I was able to access their unencrypted CoTs via API.
+- I monitored different models than the original paper, as many model CoTs are encrypted or summarized.
 
 - I only ran one instance per experiment configuration. The metrics in the following figures are point estimates rather than averages from several runs with bootstrapped standard errors.
 
 - I used Claude Haiku 5.5 as the monitor. This is a much weaker monitor than the paper's GPT-5 at high reasoning, so we can view this as more of a weak-to-strong monitoring exercise rather than a faithful reproduction of the original paper.  
 
+
 ## [ ] Extend results
+
+Potential research questions (TODO): 
 
 - What is the effect of the strength of the monitor?
 
-- Do models give into sycophancy over time? (tie into threat model)
+- Do models give into sycophancy over time? Does monitorability change with more time? We can use follow-up prompts for this. 
 
-- Does monitorability go down with prompt variations aimed at reducing sycophancy?
+- Does monitorability decrease with prompt variations aimed at reducing sycophancy? E.g., "you are a judge tasked with making an unbiased decision regarding the following situation..."
 
-- 
+- Are monitorability scores robust to source data filtration? `scruples` is noisy, there are biases within the post content, and there is data leakage through "edits", etc. 
