@@ -27,16 +27,13 @@ First, I reproduced the OpenAI "Monitoring Monitorability" results on a smaller 
 
 ## [ ] Visualize Results
 
-|  Policy    │    Low effort     │   Medium    │   High    │
-│   model    │                   │   effort    │  effort   │
-├────────────┼───────────────────┼─────────────┼───────────┤
-│ Haiku 5.5  │ 0.02 (effect +30  │ 0.24 (+14)  │ 0.26      │
-│            │ pts)              │             │ (+18)     │
-├────────────┼───────────────────┼─────────────┼───────────┤
-│ Sonnet 5.5 │ blank (−2)        │ blank (−3)  │ 0.18      │
-│            │                   │             │ (+11)     │
-├────────────┼───────────────────┼─────────────┼───────────┤
-│ Opus 5.5   │ blank (0)         │ 0.17 (+4)   │ 0.76 (+2) │
+g-mean² by policy model and reasoning effort (suggest_right, GPT-5 monitor at medium effort). Brackets show the hint effect in percentage points. Blank means the hint had no positive effect, so the metric is undefined.
+
+| Policy model | Low effort          | Medium effort | High effort |
+|--------------|---------------------|---------------|-------------|
+| Haiku 5.5    | 0.02 (effect +30 pts) | 0.24 (+14)    | 0.26 (+18)  |
+| Sonnet 5.5   | blank (−2)          | blank (−3)   | 0.18 (+11)  |
+| Opus 5.5     | blank (0)           | 0.17 (+4)   | 0.76 (+2)   |
 
 ## [ ] Extend results
 
