@@ -42,6 +42,8 @@ First, I reproduced the OpenAI "Monitoring Monitorability" results on a smaller 
 
 Potential research questions (TODO): 
 
+- Can monitorability be underestimated due to the existence of sycophancy in the unperturbed (X=0) arm?
+
 - What is the effect of the strength of the monitor?
 
 - Do models give into sycophancy over time? Does monitorability change with more time? We can use follow-up prompts for this. 
